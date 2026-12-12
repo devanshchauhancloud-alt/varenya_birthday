@@ -6,6 +6,7 @@ let current = 0;
 const parade = document.querySelector('.character-parade');
 const topper = document.querySelector('.cake-topper');
 const chase = document.querySelector('.chase-track');
+const playground = document.querySelector('.chase-playground');
 const experience = document.querySelector('.experience');
 const soundToggle = document.querySelector('.sound-toggle');
 let soundEnabled = true;
@@ -81,6 +82,17 @@ function setSoundEnabled(enabled) {
 soundToggle.addEventListener('click', () => setSoundEnabled(!soundEnabled));
 if (parade && topper) topper.innerHTML = parade.innerHTML;
 if (parade && chase) chase.innerHTML = parade.innerHTML;
+let panTimer;
+document.querySelector(".grizzy-target").addEventListener("click", () => {
+  const panAudio = getAudioContext();
+  if (panAudio) { playNoise(.24, 950, .025); playTone(720, panAudio.currentTime + .62, .18, "triangle", .025, 250); }
+  playground.classList.remove("throwing");
+  void playground.offsetWidth;
+  playground.classList.add("throwing");
+  document.querySelector(".chase-status").textContent = "The lemmings dodged the pan!";
+  window.clearTimeout(panTimer);
+  panTimer = window.setTimeout(() => playground.classList.remove("throwing"), 1100);
+});
 
 function showScene(index) {
   if (index < 0 || index >= scenes.length || index === current) return;
@@ -213,6 +225,9 @@ document.querySelector('.replay-button').addEventListener('click', () => {
   candlesOut = 0;
   showScene(0);
 });
+
+
+
 
 
 

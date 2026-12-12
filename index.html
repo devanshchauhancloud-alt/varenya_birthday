@@ -59,13 +59,43 @@
     </section>
 
     <section class="scene scene-celebrate" id="celebrate" aria-labelledby="celebrate-title" aria-hidden="true">
-      <div class="confetti-layer" aria-hidden="true"></div><div class="chase-track" aria-hidden="true"></div>
+      <div class="confetti-layer" aria-hidden="true"></div>
+      <div class="chase-playground" aria-label="Tap Grizzy to throw a pan while the lemmings escape on a skateboard">
+        <button class="grizzy-target" type="button" aria-label="Tap Grizzy to throw the pan">
+          <svg viewBox="0 0 140 160" aria-hidden="true">
+            <ellipse cx="69" cy="143" rx="37" ry="8" fill="#4f563d" opacity=".2"/>
+            <path d="M42 128q-12 12-7 21h28q6-9-3-20m33-1q-4 12 4 21h27q4-12-11-22" fill="#783821" stroke="#542c22" stroke-width="4"/>
+            <path d="M44 75q-17 7-18 30l10 31q29 16 67 0l10-32q-2-22-21-30z" fill="#a94d27" stroke="#542c22" stroke-width="4"/>
+            <ellipse cx="70" cy="105" rx="23" ry="29" fill="#f0d39b" stroke="#9c6946" stroke-width="2"/>
+            <path d="M40 90 19 103q-7 5-4 12l8 3 23-12m52-17 23 14q7 4 4 11l-9 3-25-11" fill="#b6562b" stroke="#542c22" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="48" cy="46" r="19" fill="#8f3e24" stroke="#542c22" stroke-width="4"/><circle cx="92" cy="46" r="19" fill="#8f3e24" stroke="#542c22" stroke-width="4"/>
+            <circle cx="48" cy="46" r="9" fill="#e3a06a"/><circle cx="92" cy="46" r="9" fill="#e3a06a"/>
+            <path d="M41 48q0-31 29-34 31 0 33 33l-5 25q-7 21-27 22-22-2-30-23z" fill="#bb592b" stroke="#542c22" stroke-width="4"/>
+            <path d="M51 62q19-12 38 0 9 8 6 21-7 14-25 14-19 0-26-14-3-12 7-21" fill="#f1d49b" stroke="#8f4b2e" stroke-width="3"/>
+            <ellipse cx="70" cy="70" rx="9" ry="7" fill="#35251e"/><circle cx="56" cy="54" r="4" fill="#231d1a"/><circle cx="84" cy="54" r="4" fill="#231d1a"/>
+            <path d="M62 82q8 8 17 0" fill="none" stroke="#6f3024" stroke-width="3" stroke-linecap="round"/><path d="M66 85h10v6h-10z" fill="#fff7df"/>
+            <path d="M56 27 50 16m29 8 4-13" stroke="#6b3523" stroke-width="4" stroke-linecap="round"/>
+            <path d="M67 112h9l-2 10q-5 5-10 0z" fill="#759653" stroke="#d7c27c" stroke-width="2"/>
+          </svg>
+          <span class="grizzy-name">Grizzy</span>
+        </button>
+        <svg class="pan-projectile" viewBox="0 0 80 56" aria-hidden="true"><path d="M49 22h26q5 0 5 5t-5 5H49" fill="none" stroke="#554b43" stroke-width="8" stroke-linecap="round"/><ellipse cx="31" cy="29" rx="25" ry="20" fill="#65717a" stroke="#41484b" stroke-width="4"/><ellipse cx="29" cy="23" rx="12" ry="5" fill="#aeb9bb" opacity=".8"/></svg>
+        <div class="lemming-crew" aria-hidden="true">
+          <div class="lemming lemming-one"><svg viewBox="0 0 70 82"><ellipse cx="35" cy="54" rx="22" ry="25" fill="#9cbec3" stroke="#617b80" stroke-width="3"/><circle cx="16" cy="24" r="13" fill="#a9c8cc" stroke="#617b80" stroke-width="3"/><circle cx="54" cy="24" r="13" fill="#a9c8cc" stroke="#617b80" stroke-width="3"/><circle cx="16" cy="24" r="6" fill="#e6b0aa"/><circle cx="54" cy="24" r="6" fill="#e6b0aa"/><ellipse cx="35" cy="60" rx="14" ry="13" fill="#e2e8d8"/><circle cx="28" cy="45" r="4" fill="#202729"/><circle cx="42" cy="45" r="4" fill="#202729"/><ellipse cx="35" cy="53" rx="5" ry="4" fill="#425b62"/><path d="M29 66q6 7 12 0" fill="none" stroke="#455b60" stroke-width="2.5"/><path d="M22 75l-3 5m32-5 3 5" stroke="#5f797d" stroke-width="5" stroke-linecap="round"/></svg></div>
+          <div class="lemming lemming-two"><svg viewBox="0 0 70 82"><ellipse cx="35" cy="54" rx="22" ry="25" fill="#b5cdd0" stroke="#71878a" stroke-width="3"/><circle cx="16" cy="24" r="13" fill="#b9d0d1" stroke="#71878a" stroke-width="3"/><circle cx="54" cy="24" r="13" fill="#b9d0d1" stroke="#71878a" stroke-width="3"/><circle cx="16" cy="24" r="6" fill="#e6b0aa"/><circle cx="54" cy="24" r="6" fill="#e6b0aa"/><ellipse cx="35" cy="60" rx="14" ry="13" fill="#e7eadb"/><circle cx="28" cy="45" r="4" fill="#202729"/><circle cx="42" cy="45" r="4" fill="#202729"/><ellipse cx="35" cy="53" rx="5" ry="4" fill="#425b62"/><path d="M29 66q6 7 12 0" fill="none" stroke="#455b60" stroke-width="2.5"/><path d="M22 75l-3 5m32-5 3 5" stroke="#758c8d" stroke-width="5" stroke-linecap="round"/></svg></div>
+          <div class="lemming lemming-three"><svg viewBox="0 0 70 82"><ellipse cx="35" cy="54" rx="22" ry="25" fill="#90b2b9" stroke="#5d777e" stroke-width="3"/><circle cx="16" cy="24" r="13" fill="#9fbfc3" stroke="#5d777e" stroke-width="3"/><circle cx="54" cy="24" r="13" fill="#9fbfc3" stroke="#5d777e" stroke-width="3"/><circle cx="16" cy="24" r="6" fill="#e6b0aa"/><circle cx="54" cy="24" r="6" fill="#e6b0aa"/><ellipse cx="35" cy="60" rx="14" ry="13" fill="#e2e8d8"/><circle cx="28" cy="45" r="4" fill="#202729"/><circle cx="42" cy="45" r="4" fill="#202729"/><ellipse cx="35" cy="53" rx="5" ry="4" fill="#425b62"/><path d="M29 66q6 7 12 0" fill="none" stroke="#455b60" stroke-width="2.5"/><path d="M22 75l-3 5m32-5 3 5" stroke="#5f797d" stroke-width="5" stroke-linecap="round"/></svg></div>
+          <div class="skateboard"><i></i><i></i></div>
+          <div class="yummy-jar"><span class="jar-cap"></span><span class="jar-label">YUMMY<br><small>choco spread</small></span></div>
+        </div>
+        <p class="chase-caption">Tap Grizzy to toss the pan!</p>
+        <p class="chase-status" aria-live="polite"></p>
+      </div>
       <div class="scene-content celebrate-content">
         <p class="eyebrow">The big news!</p>
         <h2 id="celebrate-title" class="script-title">Happy Birthday</h2>
         <p class="name-title">Varenya!</p>
         <div class="age-badge"><span>OUR LITTLE STAR</span><small>TURNS</small><strong>5</strong><span>YEARS OLD</span></div>
-        <p class="subheading">Five looks fabulous on you!</p><p class="chase-caption">Uh-oh! Grizzy is chasing those cheeky lemmings!</p>
+        <p class="subheading">Five looks fabulous on you!</p>
         <button class="next-button" type="button">There’s more <span>↓</span></button>
       </div>
     </section>
@@ -100,10 +130,10 @@
           <div class="invite-age">5</div>
           <p class="invite-name">A forest full of fun awaits!<br><span>With Grizzy &amp; the Lemmings</span></p>
           <div class="event-details">
-            <div class="detail"><span class="detail-icon">📅</span><div><small>WHEN</small><strong>28 December 2026</strong><span>Let’s celebrate together</span></div></div>
+            <div class="detail"><span class="detail-icon">📅</span><div><small>WHEN</small><strong>28 December 2026 · 12 PM</strong><span>Let’s celebrate together</span></div></div>
             <div class="detail"><span class="detail-icon">📍</span><div><small>WHERE</small><strong>Craaazy Monks</strong><span>SCO 62–63, Madhya Marg, near Hotel Icon,<br>Sector 8C, Sector 8, Chandigarh 160009</span><a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=Craaazy+Monks+SCO+62-63+Madhya+Marg+Sector+8+Chandigarh+160009" target="_blank" rel="noopener">Open in Maps ↗</a></div></div>
           </div>
-          <p class="rsvp-note">Please let us know if you can make it 💛</p><p class="rsvp-contact"><strong>RSVP</strong><br>Kripanshu Raghav De<br><a href="tel:+918826176467">8826176467</a> · <a href="tel:+919910599915">9910599915</a></p>
+          <p class="rsvp-note">Please let us know if you can make it 💛</p><p class="rsvp-contact"><strong>RSVP</strong><br>Kripanshu Raghav<br><a href="tel:+918826176467">8826176467</a> · <a href="tel:+919910599915">9910599915</a></p>
         </div>
         <p class="signoff">With love, Varenya &amp; family</p>
         <button class="replay-button" type="button">↻ &nbsp; Replay the surprise</button>
@@ -113,6 +143,8 @@
   <script src="script.js"></script>
 </body>
 </html>
+
+
 
 
 
