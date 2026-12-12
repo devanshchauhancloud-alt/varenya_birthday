@@ -3,9 +3,13 @@ const progress = document.querySelector('.progress-fill');
 const stepLabel = document.querySelector('.step-label');
 const labels = ['A little birthday surprise', 'Make a wish', 'The big news!', 'One more wish…', 'Save the date'];
 let current = 0;
+const parade = document.querySelector('.character-parade');
+const topper = document.querySelector('.cake-topper');
+if (parade && topper) topper.innerHTML = parade.innerHTML;
 
 function showScene(index) {
   if (index < 0 || index >= scenes.length || index === current) return;
+  if (parade) { parade.style.animation = "none"; void parade.offsetWidth; parade.style.animation = ""; }
   const previous = scenes[current];
   const next = scenes[index];
   previous.classList.add('leaving-up');
@@ -129,3 +133,5 @@ document.querySelector('.replay-button').addEventListener('click', () => {
   candlesOut = 0;
   showScene(0);
 });
+
+
