@@ -8,11 +8,33 @@
 .scene:after{content:"";position:absolute;left:-5%;right:-5%;bottom:-28px;height:92px;z-index:0;background:radial-gradient(ellipse at 12% 100%,#759668 0 26%,transparent 27%),radial-gradient(ellipse at 46% 120%,#8baa73 0 36%,transparent 37%),radial-gradient(ellipse at 88% 110%,#708e61 0 30%,transparent 31%);opacity:.32;pointer-events:none}
 .scene-content{z-index:2}.eyebrow{color:#6d925e}.scene h1 span,.scene h2 span{color:#d66b48}.script-title{color:#d66b48!important}.name-title{color:#6e9a60}.age-badge{background:#efca70;box-shadow:0 8px 0 #dbaa4a,0 14px 24px #bc8e4330}
 .character-parade{position:absolute;z-index:4;left:0;bottom:6%;width:clamp(205px,32vw,300px);height:auto;pointer-events:none;filter:drop-shadow(0 6px 4px #26351c32);animation:forest-cross 18s linear infinite}
-.character-parade svg{display:block;width:100%;overflow:visible}.parade-bear{transform-origin:60px 90px;animation:bear-bounce .75s ease-in-out infinite alternate}.parade-lemming{transform-box:fill-box;transform-origin:center bottom;animation:lem-hop .48s ease-in-out infinite alternate}.parade-lemming:nth-of-type(3){animation-delay:.2s}
+.character-parade svg{display:block;width:100%;overflow:visible}.parade-bear{transform-origin:60px 90px;translate:0 0;rotate:0deg;animation:bear-bounce .75s ease-in-out infinite alternate}.parade-lemming{transform-box:fill-box;transform-origin:center bottom;translate:0 0;rotate:0deg;animation:lem-hop .48s ease-in-out infinite alternate}.parade-lemming:nth-of-type(3){animation-delay:.2s}
 .scene-cake{background:linear-gradient(180deg,#dcebe1,#faf3df 72%,#e6eedc)}.cake-body.forest-cake{background:repeating-linear-gradient(90deg,#79452e 0 9px,#895137 9px 21px,#70402d 21px 25px,#9b603d 25px 39px);border-radius:0 0 28px 28px;box-shadow:inset -18px 0 #452d2240,inset 12px 0 #b87d4a66;overflow:hidden}.cake-body.forest-cake:before{content:"";position:absolute;inset:5px 15px;background:repeating-linear-gradient(175deg,transparent 0 14px,#50352677 15px 17px,transparent 18px 32px);opacity:.7}.cake-top{background:#76a766;border:7px solid #d5e2a0}.icing-drip{background:#79ae69}.cake-plate{background:#e5edda;box-shadow:0 7px 0 #c6d7bd}.cake-badge{position:absolute;z-index:2;top:132px;left:50%;transform:translateX(-50%) rotate(-2deg);padding:5px 10px;border:2px solid #efc565;border-radius:5px;background:#a3482f;color:#fff0bd;font:700 12px Fredoka,sans-serif;letter-spacing:.04em;white-space:nowrap;box-shadow:0 2px 3px #39261b45}.cake-badge span{color:#efc565}.cake-topper{position:absolute;z-index:3;top:22px;right:7%;width:92px;height:60px;background-image:var(--friends-art);background-size:contain;background-repeat:no-repeat;background-position:center;pointer-events:none}.cake-topper svg{display:block;width:100%;height:100%;overflow:visible}.forest-tagline{margin:6px 0 0;color:#6e925f;font:500 15px Fredoka,sans-serif}.invite-name{line-height:1.35}.invite-name span{font:500 12px "DM Sans",sans-serif;color:#7a906e}.invite-card{background:#fffef7;border-color:#dce7d4}.invite-card:after{background:#88a97832}.detail-icon{background:#eef3e5}.signoff{color:#6d925e}
 @keyframes forest-cross{from{transform:translateX(-120vw)}to{transform:translateX(105vw)}}
-@keyframes bear-bounce{from{transform:rotate(-2deg) translateY(0)}to{transform:rotate(2deg) translateY(-4px)}}
-@keyframes lem-hop{from{transform:translateY(2px) rotate(-5deg)}to{transform:translateY(-5px) rotate(5deg)}}
+@keyframes bear-bounce{from{translate:0 0;rotate:-2deg}to{translate:0 -4px;rotate:2deg}}
+@keyframes lem-hop{from{translate:0 2px;rotate:-5deg}to{translate:0 -5px;rotate:5deg}}
 @media(max-height:720px){.character-parade{bottom:3%;width:190px}.cake-badge{top:127px}.cake-topper{top:21px;width:75px;height:48px}}
 @media(prefers-reduced-motion:reduce){.character-parade,.parade-bear,.parade-lemming{animation:none!important}}
 
+
+/* A clear chase moment on the birthday reveal */
+.experience.celebrate-chase .character-parade{display:none}
+.chase-track{display:none;position:absolute;z-index:5;left:0;bottom:5%;width:clamp(230px,38vw,330px);pointer-events:none;filter:drop-shadow(0 7px 4px #26351c40)}
+.experience.celebrate-chase .chase-track{display:block;animation:chase-across 6s linear infinite}
+.chase-track svg{display:block;width:100%;overflow:visible}
+.chase-track .parade-bear{animation-duration:.28s}
+.chase-track .parade-lemming{animation-duration:.22s}
+.chase-track .parade-lemming:nth-of-type(3){animation-delay:.1s}
+.chase-caption{margin:8px 0 0;color:#6d925e;font:600 14px Fredoka,sans-serif}
+@keyframes chase-across{from{transform:translateX(-110%)}to{transform:translateX(calc(100vw + 20px))}}
+@media(max-height:720px){.chase-track{bottom:2%;width:205px}.chase-caption{margin-top:5px;font-size:12px}}
+@media(prefers-reduced-motion:reduce){.experience.celebrate-chase .chase-track{animation:none;left:calc(50% - 125px);bottom:3%}}
+
+/* Use the cake photos supplied with the invitation as real page backgrounds. */
+.scene{background-color:#f5f3e8;background-repeat:no-repeat;background-size:cover;background-position:center 46%}
+.scene:after{display:none}
+#welcome,#balloons,#cake{background-image:linear-gradient(rgba(250,250,237,.68),rgba(246,249,239,.76)),url("images/grizzy-forest-cake.png")}
+#celebrate,#invitation{background-image:linear-gradient(rgba(255,250,239,.64),rgba(250,245,232,.74)),url("images/grizzy-log-cake.png")}
+.cake-body.forest-cake{background:repeating-linear-gradient(90deg,#70402d 0 8px,#8c5435 8px 18px,#633a2a 18px 23px,#a16840 23px 36px);border:3px solid #593526;box-shadow:inset -18px 0 #452d2240,inset 12px 0 #b87d4a66,0 5px 0 #4d3525}
+.cake-top{background-color:#759c58;background-image:radial-gradient(ellipse at 18% 35%,#b3ce7b 0 4px,transparent 5px),radial-gradient(ellipse at 70% 40%,#d1dc8f 0 4px,transparent 5px),radial-gradient(ellipse at 43% 72%,#93b968 0 5px,transparent 6px);border-color:#d5e2a0}
+@media(prefers-reduced-motion:reduce){.character-parade{animation:none!important;left:calc(50% - 120px)}}

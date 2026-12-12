@@ -5,11 +5,16 @@ const labels = ['A little birthday surprise', 'Make a wish', 'The big news!', 'O
 let current = 0;
 const parade = document.querySelector('.character-parade');
 const topper = document.querySelector('.cake-topper');
+const chase = document.querySelector('.chase-track');
+const experience = document.querySelector('.experience');
 if (parade && topper) topper.innerHTML = parade.innerHTML;
+if (parade && chase) chase.innerHTML = parade.innerHTML;
 
 function showScene(index) {
   if (index < 0 || index >= scenes.length || index === current) return;
   if (parade) { parade.style.animation = "none"; void parade.offsetWidth; parade.style.animation = ""; }
+  experience.classList.toggle("celebrate-chase", index === 2);
+  if (index === 2 && chase) { chase.style.animation = "none"; void chase.offsetWidth; chase.style.animation = ""; }
   const previous = scenes[current];
   const next = scenes[index];
   previous.classList.add('leaving-up');
@@ -133,5 +138,7 @@ document.querySelector('.replay-button').addEventListener('click', () => {
   candlesOut = 0;
   showScene(0);
 });
+
+
 
 
