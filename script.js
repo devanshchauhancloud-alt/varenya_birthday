@@ -81,8 +81,8 @@ function playPartyMusic() {
 function playBalloonPop() {
   const context = getAudioContext();
   if (!context) return;
-  playTone(300, context.currentTime, .12, 'triangle', .045, 65);
-  playNoise(.09, 1250, .055);
+  playTone(340, context.currentTime, .16, 'triangle', .09, 55);
+  playNoise(.12, 1500, .095);
 }
 function playCandlePuff() {
   playNoise(.28, 1500, .035);
@@ -160,13 +160,13 @@ document.querySelectorAll('.balloon').forEach((balloon, index) => {
   balloon.style.position = 'absolute';
   const balloonWidth = balloon.offsetWidth;
   const laneCenter = balloonField.clientWidth * (index + 0.5) / 5;
-  const minX = Math.max(0, laneCenter - balloonWidth / 2 - 7);
-  const maxX = Math.max(minX, Math.min(balloonField.clientWidth - balloonWidth, laneCenter - balloonWidth / 2 + 7));
+  const minX = Math.max(0, laneCenter - balloonWidth / 2 - 5);
+  const maxX = Math.max(minX, Math.min(balloonField.clientWidth - balloonWidth, laneCenter - balloonWidth / 2 + 5));
   const startX = (minX + maxX) / 2;
   const totalHeight = balloon.offsetHeight + 65;
   const maxY = Math.max(0, balloonField.clientHeight - totalHeight);
-  const laneMinY = index % 2 ? Math.max(0, maxY - 4) : Math.min(maxY, 4);
-  const laneMaxY = index % 2 ? maxY : Math.min(maxY, 12);
+  const laneMinY = index % 2 ? Math.max(0, maxY - 22) : 0;
+  const laneMaxY = index % 2 ? maxY : Math.min(maxY, 22);
   const startY = (laneMinY + laneMaxY) / 2;
   balloon.style.left = `${startX}px`;
   balloon.style.top = `${startY}px`;
@@ -178,8 +178,8 @@ document.querySelectorAll('.balloon').forEach((balloon, index) => {
     maxX,
     minY: laneMinY,
     maxY: laneMaxY,
-    vx: (index % 2 ? -1 : 1) * (8 + Math.random() * 7),
-    vy: (index % 2 ? 1 : -1) * (6 + Math.random() * 6),
+    vx: (index % 2 ? -1 : 1) * (24 + Math.random() * 14),
+    vy: (index % 2 ? 1 : -1) * (30 + Math.random() * 18),
   });
   balloon.addEventListener('click', () => {
     if (balloon.classList.contains('popped')) return;
@@ -194,8 +194,9 @@ document.querySelectorAll('.balloon').forEach((balloon, index) => {
 
 let lastMove = 0;
 function moveBalloons(time) {
-  if (!reduceMotion && current === 1) {
-    const elapsed = lastMove ? Math.min((time - lastMove) / 1000, 0.04) : 0;
+  if (current === 1) {
+    const motionFactor = reduceMotion ? 0.55 : 1;
+    const elapsed = (lastMove ? Math.min((time - lastMove) / 1000, 0.04) : 0) * motionFactor;
     const bounds = balloonField.getBoundingClientRect();
     movingBalloons.forEach(item => {
       if (item.element.classList.contains('popped')) return;
@@ -270,6 +271,7 @@ document.querySelector('.replay-button').addEventListener('click', () => {
   candlesOut = 0;
   showScene(0);
 });
+
 
 
 
