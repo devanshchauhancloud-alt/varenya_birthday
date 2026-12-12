@@ -124,3 +124,9 @@
 .skateboard i{animation:wheel-roll .25s linear infinite}
 @keyframes grizzy-chase{from{translate:0 0;rotate:-2deg}to{translate:0 -4px;rotate:2deg}}
 @keyframes wheel-roll{to{transform:rotate(360deg)}}
+
+/* Run the original party melody softly under every scene after the first tap. */
+.confetti-piece{animation-play-state:paused;width:9px;height:15px}
+.scene-celebrate.active .confetti-piece{animation-play-state:running}
+.confetti-piece:nth-child(4n){width:5px;height:26px;border-radius:4px}
+.confetti-piece:nth-child(4n+1){width:11px;height:11px;border-radius:50%}

@@ -12,6 +12,8 @@ if (playground) { experience.appendChild(playground); playground.setAttribute('a
 const soundToggle = document.querySelector('.sound-toggle');
 let soundEnabled = true;
 let audioContext;
+let musicStarted = false;
+let musicTimer;
 const activeSounds = new Set();
 function getAudioContext() {
   const AudioContextClass = window.AudioContext || window.webkitAudioContext;
@@ -68,6 +70,14 @@ function playStartTune() {
   const notes = [[659,0,.17],[784,.18,.17],[988,.36,.23],[784,.62,.17],[1047,.81,.36],[988,1.2,.18],[1319,1.42,.48]];
   notes.forEach(([hz, offset, length]) => playTone(hz, context.currentTime + offset, length, 'triangle', .035));
 }
+function playPartyMusic() {
+  if (!soundEnabled || !musicStarted) return;
+  const context = getAudioContext();
+  if (!context) return;
+  const notes = [[523,0,.22],[659,.28,.22],[784,.56,.32],[659,.96,.22],[698,1.24,.22],[880,1.52,.34],[784,1.96,.22],[1047,2.24,.42],[880,2.78,.34]];
+  notes.forEach(([hz, offset, length]) => playTone(hz, context.currentTime + offset, length, 'sine', .013));
+  musicTimer = window.setTimeout(playPartyMusic, 3700);
+}
 function playBalloonPop() {
   const context = getAudioContext();
   if (!context) return;
@@ -84,7 +94,12 @@ function setSoundEnabled(enabled) {
   soundToggle.textContent = enabled ? '♫ Sound on' : '♫ Sound off';
   soundToggle.setAttribute('aria-pressed', String(enabled));
   soundToggle.setAttribute('aria-label', enabled ? 'Turn sound off' : 'Turn sound on');
-  if (!enabled) activeSounds.forEach(source => { try { source.stop(); } catch {} });
+  if (!enabled) {
+    window.clearTimeout(musicTimer);
+    activeSounds.forEach(source => { try { source.stop(); } catch {} });
+  } else if (musicStarted) {
+    playPartyMusic();
+  }
 }
 soundToggle.addEventListener('click', () => setSoundEnabled(!soundEnabled));
 if (parade && topper) topper.innerHTML = parade.innerHTML;
@@ -110,6 +125,7 @@ function showScene(index) {
   experience.classList.toggle("chase-scenes", chaseIsVisible);
   experience.classList.toggle("celebrate-chase", index === 2);
   if (playground) playground.setAttribute("aria-hidden", String(!chaseIsVisible));
+  if (index === 2) makeConfetti(true);
   if (index === 2 && chase) { chase.style.animation = "none"; void chase.offsetWidth; chase.style.animation = ""; }
   const previous = scenes[current];
   const next = scenes[index];
@@ -127,6 +143,9 @@ function showScene(index) {
 document.querySelector('.highfive-button').addEventListener('click', () => {
   playStartTune();
   playClap();
+  musicStarted = true;
+  window.clearTimeout(musicTimer);
+  musicTimer = window.setTimeout(playPartyMusic, 1850);
   const hand = document.querySelector('.hand-art');
   hand.animate([{ transform: 'rotate(-9deg) scale(1)' }, { transform: 'rotate(8deg) scale(1.2)' }, { transform: 'rotate(-9deg) scale(1)' }], { duration: 450, easing: 'ease-out' });
   window.setTimeout(() => showScene(1), 430);
@@ -197,18 +216,19 @@ function moveBalloons(time) {
 }
 requestAnimationFrame(moveBalloons);
 
-function makeConfetti() {
+function makeConfetti(force = false) {
   const layer = document.querySelector('.confetti-layer');
-  if (layer.childElementCount) return;
+  if (layer.childElementCount && !force) return;
+  layer.replaceChildren();
   const colors = ['#ee6e63', '#f3be55', '#75c9df', '#86c9ab', '#b79cde', '#f4b5b1'];
-  for (let i = 0; i < 64; i++) {
+  for (let i = 0; i < 220; i++) {
     const piece = document.createElement('i');
     piece.className = 'confetti-piece';
     piece.style.left = `${Math.random() * 100}%`;
     piece.style.backgroundColor = colors[i % colors.length];
-    piece.style.setProperty('--duration', `${4 + Math.random() * 5}s`);
-    piece.style.setProperty('--delay', `${Math.random() * 5}s`);
-    piece.style.setProperty('--drift', `${Math.random() * 120 - 60}px`);
+    piece.style.setProperty('--duration', `${2.8 + Math.random() * 3.2}s`);
+    piece.style.setProperty('--delay', `${Math.random() * 1.8}s`);
+    piece.style.setProperty('--drift', `${Math.random() * 480 - 240}px`);
     piece.style.setProperty('--rotation', `${Math.random() * 90}deg`);
     layer.appendChild(piece);
   }
@@ -250,6 +270,8 @@ document.querySelector('.replay-button').addEventListener('click', () => {
   candlesOut = 0;
   showScene(0);
 });
+
+
 
 
 
