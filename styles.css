@@ -110,3 +110,17 @@
 @keyframes lemmings-dodge{0%,100%{translate:0 0;rotate:0deg}35%{translate:25px -25px;rotate:8deg}72%{translate:48px -6px;rotate:-3deg}}
 @keyframes page-chase-run{from{transform:translateX(-5vw)}to{transform:translateX(5vw)}}
 @media(max-width:520px){.chase-playground{height:130px}.grizzy-target{left:1%;width:105px;height:120px}.lemming-crew{right:0;width:150px;height:78px}.lemming{width:34px;height:43px}.lemming-two{left:30px}.lemming-three{left:60px}.skateboard{width:105px}.yummy-jar{width:31px;height:36px}.pan-projectile{left:calc(1% + 75px);width:44px}.chase-caption{bottom:109px;font-size:12px}.chase-status{bottom:91px;font-size:10px}}
+
+/* The shared chase always travels forward and loops back off-screen. */
+.chase-playground{left:0;right:auto;width:min(380px,100vw);}
+.experience.chase-scenes .chase-playground{animation:page-chase-run 7s linear infinite}
+@keyframes page-chase-run{from{transform:translateX(-100%)}to{transform:translateX(100vw)}}
+.pan-projectile{left:calc(4% + 88px);--pan-distance:58px}
+@keyframes pan-toss{0%{opacity:1;transform:translate(0,0) rotate(0)}100%{opacity:0;transform:translate(var(--pan-distance),-24px) rotate(560deg)}}
+@media(max-width:520px){.chase-playground{width:min(310px,100vw)}.pan-projectile{left:calc(1% + 75px);--pan-distance:76px}}
+.experience.chase-scenes .chase-playground{animation-duration:8s}
+.experience.chase-scenes .grizzy-target{animation:grizzy-chase .28s ease-in-out infinite alternate}
+.experience.chase-scenes .lemming{animation-duration:.24s}
+.skateboard i{animation:wheel-roll .25s linear infinite}
+@keyframes grizzy-chase{from{translate:0 0;rotate:-2deg}to{translate:0 -4px;rotate:2deg}}
+@keyframes wheel-roll{to{transform:rotate(360deg)}}

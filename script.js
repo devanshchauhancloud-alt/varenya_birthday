@@ -1,7 +1,7 @@
 const scenes = [...document.querySelectorAll('.scene')];
 const progress = document.querySelector('.progress-fill');
 const stepLabel = document.querySelector('.step-label');
-const labels = ['A little birthday surprise', 'Make a wish', 'The big news!', 'One more wish…', 'Save the date'];
+const labels = ['A little birthday surprise', 'Pop the balloons', 'The big news!', 'One more wish…', 'Save the date'];
 let current = 0;
 const parade = document.querySelector('.character-parade');
 const topper = document.querySelector('.cake-topper');
@@ -59,8 +59,8 @@ function playNoise(duration, cutoff, volume) {
 function playClap() {
   const context = getAudioContext();
   if (!context) return;
-  playNoise(.075, 3200, .055);
-  playTone(230, context.currentTime, .075, "triangle", .025, 90);
+  playNoise(.09, 3800, .12);
+  playTone(260, context.currentTime, .09, "triangle", .055, 85);
 }
 function playStartTune() {
   const context = getAudioContext();
@@ -139,16 +139,28 @@ const movingBalloons = [];
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 document.querySelectorAll('.balloon').forEach((balloon, index) => {
   balloon.style.position = 'absolute';
-  const startX = Math.max(0, balloonField.clientWidth * (index + 0.5) / 5 - balloon.offsetWidth / 2);
-  const startY = 20 + (index % 2) * 35;
+  const balloonWidth = balloon.offsetWidth;
+  const laneCenter = balloonField.clientWidth * (index + 0.5) / 5;
+  const minX = Math.max(0, laneCenter - balloonWidth / 2 - 7);
+  const maxX = Math.max(minX, Math.min(balloonField.clientWidth - balloonWidth, laneCenter - balloonWidth / 2 + 7));
+  const startX = (minX + maxX) / 2;
+  const totalHeight = balloon.offsetHeight + 65;
+  const maxY = Math.max(0, balloonField.clientHeight - totalHeight);
+  const laneMinY = index % 2 ? Math.max(0, maxY - 4) : Math.min(maxY, 4);
+  const laneMaxY = index % 2 ? maxY : Math.min(maxY, 12);
+  const startY = (laneMinY + laneMaxY) / 2;
   balloon.style.left = `${startX}px`;
   balloon.style.top = `${startY}px`;
   movingBalloons.push({
     element: balloon,
     x: startX,
     y: startY,
-    vx: (index % 2 ? -1 : 1) * (26 + Math.random() * 23),
-    vy: (index % 2 ? 1 : -1) * (16 + Math.random() * 16),
+    minX,
+    maxX,
+    minY: laneMinY,
+    maxY: laneMaxY,
+    vx: (index % 2 ? -1 : 1) * (8 + Math.random() * 7),
+    vy: (index % 2 ? 1 : -1) * (6 + Math.random() * 6),
   });
   balloon.addEventListener('click', () => {
     if (balloon.classList.contains('popped')) return;
@@ -172,10 +184,10 @@ function moveBalloons(time) {
       const height = item.element.offsetHeight + 65;
       item.x += item.vx * elapsed;
       item.y += item.vy * elapsed;
-      if (item.x < 0 || item.x > bounds.width - width) item.vx *= -1;
-      if (item.y < 0 || item.y > bounds.height - height) item.vy *= -1;
-      item.x = Math.max(0, Math.min(item.x, bounds.width - width));
-      item.y = Math.max(0, Math.min(item.y, bounds.height - height));
+      if (item.x < item.minX || item.x > item.maxX) item.vx *= -1;
+      if (item.y < item.minY || item.y > item.maxY) item.vy *= -1;
+      item.x = Math.max(item.minX, Math.min(item.x, item.maxX));
+      item.y = Math.max(item.minY, Math.min(item.y, item.maxY));
       item.element.style.left = `${item.x}px`;
       item.element.style.top = `${item.y}px`;
     });
@@ -223,10 +235,10 @@ document.querySelector('.replay-button').addEventListener('click', () => {
     balloon.classList.remove('popped');
     balloon.removeAttribute('aria-pressed');
     const item = movingBalloons[index];
-    item.x = Math.max(0, balloonField.clientWidth * (index + 0.5) / 5 - balloon.offsetWidth / 2);
-    item.y = 15 + (index % 2) * 38;
-    item.vx = (index % 2 ? -1 : 1) * (26 + Math.random() * 23);
-    item.vy = (index % 2 ? 1 : -1) * (16 + Math.random() * 16);
+    item.x = (item.minX + item.maxX) / 2;
+    item.y = (item.minY + item.maxY) / 2;
+    item.vx = (index % 2 ? -1 : 1) * (8 + Math.random() * 7);
+    item.vy = (index % 2 ? 1 : -1) * (6 + Math.random() * 6);
     balloon.style.left = `${item.x}px`;
     balloon.style.top = `${item.y}px`;
   });
@@ -238,6 +250,10 @@ document.querySelector('.replay-button').addEventListener('click', () => {
   candlesOut = 0;
   showScene(0);
 });
+
+
+
+
 
 
 
