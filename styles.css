@@ -38,3 +38,7 @@
 .cake-body.forest-cake{background:repeating-linear-gradient(90deg,#70402d 0 8px,#8c5435 8px 18px,#633a2a 18px 23px,#a16840 23px 36px);border:3px solid #593526;box-shadow:inset -18px 0 #452d2240,inset 12px 0 #b87d4a66,0 5px 0 #4d3525}
 .cake-top{background-color:#759c58;background-image:radial-gradient(ellipse at 18% 35%,#b3ce7b 0 4px,transparent 5px),radial-gradient(ellipse at 70% 40%,#d1dc8f 0 4px,transparent 5px),radial-gradient(ellipse at 43% 72%,#93b968 0 5px,transparent 6px);border-color:#d5e2a0}
 @media(prefers-reduced-motion:reduce){.character-parade{animation:none!important;left:calc(50% - 120px)}}
+
+.sound-toggle{position:absolute;z-index:25;right:18px;top:14px;border:1px solid #d8e1ce;border-radius:999px;background:#fffdf0dc;color:#556d4b;padding:8px 12px;font:600 11px "DM Sans",sans-serif;cursor:pointer;box-shadow:0 3px 12px #40543115;backdrop-filter:blur(6px)}
+.sound-toggle:hover{background:#fffef8;transform:translateY(-1px)}
+@media(max-width:480px){.sound-toggle{right:10px;top:42px;padding:6px 10px}.step-label{top:18px}}

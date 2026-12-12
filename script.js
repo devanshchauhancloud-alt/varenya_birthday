@@ -7,6 +7,78 @@ const parade = document.querySelector('.character-parade');
 const topper = document.querySelector('.cake-topper');
 const chase = document.querySelector('.chase-track');
 const experience = document.querySelector('.experience');
+const soundToggle = document.querySelector('.sound-toggle');
+let soundEnabled = true;
+let audioContext;
+const activeSounds = new Set();
+function getAudioContext() {
+  const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+  if (!soundEnabled || !AudioContextClass) return null;
+  audioContext ||= new AudioContextClass();
+  if (audioContext.state === 'suspended') audioContext.resume();
+  return audioContext;
+}
+function playTone(frequency, startAt, duration, waveform = 'sine', volume = 0.04, endFrequency = frequency) {
+  const context = getAudioContext();
+  if (!context) return;
+  const oscillator = context.createOscillator();
+  const gain = context.createGain();
+  oscillator.type = waveform;
+  oscillator.frequency.setValueAtTime(frequency, startAt);
+  oscillator.frequency.exponentialRampToValueAtTime(Math.max(30, endFrequency), startAt + duration);
+  gain.gain.setValueAtTime(0.0001, startAt);
+  gain.gain.exponentialRampToValueAtTime(volume, startAt + 0.02);
+  gain.gain.exponentialRampToValueAtTime(0.0001, startAt + duration);
+  oscillator.connect(gain).connect(context.destination);
+  oscillator.onended = () => activeSounds.delete(oscillator);
+  activeSounds.add(oscillator);
+  oscillator.start(startAt);
+  oscillator.stop(startAt + duration + 0.02);
+}
+function playNoise(duration, cutoff, volume) {
+  const context = getAudioContext();
+  if (!context) return;
+  const buffer = context.createBuffer(1, Math.ceil(context.sampleRate * duration), context.sampleRate);
+  const data = buffer.getChannelData(0);
+  for (let i = 0; i < data.length; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / data.length);
+  const source = context.createBufferSource();
+  const filter = context.createBiquadFilter();
+  const gain = context.createGain();
+  filter.type = 'lowpass';
+  filter.frequency.value = cutoff;
+  gain.gain.setValueAtTime(volume, context.currentTime);
+  gain.gain.exponentialRampToValueAtTime(0.0001, context.currentTime + duration);
+  source.buffer = buffer;
+  source.connect(filter).connect(gain).connect(context.destination);
+  source.onended = () => activeSounds.delete(source);
+  activeSounds.add(source);
+  source.start();
+}
+function playStartTune() {
+  const context = getAudioContext();
+  if (!context) return;
+  const notes = [[659,0,.17],[784,.18,.17],[988,.36,.23],[784,.62,.17],[1047,.81,.36],[988,1.2,.18],[1319,1.42,.48]];
+  notes.forEach(([hz, offset, length]) => playTone(hz, context.currentTime + offset, length, 'triangle', .035));
+}
+function playBalloonPop() {
+  const context = getAudioContext();
+  if (!context) return;
+  playTone(300, context.currentTime, .12, 'triangle', .045, 65);
+  playNoise(.09, 1250, .055);
+}
+function playCandlePuff() {
+  playNoise(.28, 1500, .035);
+  const context = getAudioContext();
+  if (context) playTone(420, context.currentTime, .19, 'sine', .016, 180);
+}
+function setSoundEnabled(enabled) {
+  soundEnabled = enabled;
+  soundToggle.textContent = enabled ? '♫ Sound on' : '♫ Sound off';
+  soundToggle.setAttribute('aria-pressed', String(enabled));
+  soundToggle.setAttribute('aria-label', enabled ? 'Turn sound off' : 'Turn sound on');
+  if (!enabled) activeSounds.forEach(source => { try { source.stop(); } catch {} });
+}
+soundToggle.addEventListener('click', () => setSoundEnabled(!soundEnabled));
 if (parade && topper) topper.innerHTML = parade.innerHTML;
 if (parade && chase) chase.innerHTML = parade.innerHTML;
 
@@ -29,6 +101,7 @@ function showScene(index) {
 }
 
 document.querySelector('.highfive-button').addEventListener('click', () => {
+  playStartTune();
   const hand = document.querySelector('.hand-art');
   hand.animate([{ transform: 'rotate(-9deg) scale(1)' }, { transform: 'rotate(8deg) scale(1.2)' }, { transform: 'rotate(-9deg) scale(1)' }], { duration: 450, easing: 'ease-out' });
   window.setTimeout(() => showScene(1), 430);
@@ -54,6 +127,7 @@ document.querySelectorAll('.balloon').forEach((balloon, index) => {
   });
   balloon.addEventListener('click', () => {
     if (balloon.classList.contains('popped')) return;
+    playBalloonPop();
     balloon.classList.add('popped');
     balloon.setAttribute('aria-pressed', 'true');
     document.querySelector('.balloon-message').textContent = wishes[index];
@@ -109,6 +183,7 @@ let candlesOut = 0;
 document.querySelectorAll('.candle').forEach((candle, index) => {
   candle.addEventListener('click', () => {
     if (candle.classList.contains('out')) return;
+    playCandlePuff();
     candle.classList.add('out');
     candle.setAttribute('aria-pressed', 'true');
     candlesOut++;
@@ -138,6 +213,7 @@ document.querySelector('.replay-button').addEventListener('click', () => {
   candlesOut = 0;
   showScene(0);
 });
+
 
 
 
