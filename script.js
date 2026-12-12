@@ -1,0 +1,131 @@
+const scenes = [...document.querySelectorAll('.scene')];
+const progress = document.querySelector('.progress-fill');
+const stepLabel = document.querySelector('.step-label');
+const labels = ['A little birthday surprise', 'Make a wish', 'The big news!', 'One more wish…', 'Save the date'];
+let current = 0;
+
+function showScene(index) {
+  if (index < 0 || index >= scenes.length || index === current) return;
+  const previous = scenes[current];
+  const next = scenes[index];
+  previous.classList.add('leaving-up');
+  previous.classList.remove('active');
+  previous.setAttribute('aria-hidden', 'true');
+  next.classList.add('active');
+  next.setAttribute('aria-hidden', 'false');
+  current = index;
+  progress.style.width = `${((index + 1) / scenes.length) * 100}%`;
+  stepLabel.textContent = labels[index];
+  window.setTimeout(() => previous.classList.remove('leaving-up'), 900);
+}
+
+document.querySelector('.highfive-button').addEventListener('click', () => {
+  const hand = document.querySelector('.hand-art');
+  hand.animate([{ transform: 'rotate(-9deg) scale(1)' }, { transform: 'rotate(8deg) scale(1.2)' }, { transform: 'rotate(-9deg) scale(1)' }], { duration: 450, easing: 'ease-out' });
+  window.setTimeout(() => showScene(1), 430);
+});
+
+const wishes = ['You’re one in a million!', 'Let the giggles begin!', 'Cake, games & lots of fun!', 'The best day ever awaits!', 'See you at the party!'];
+let popped = 0;
+const balloonField = document.querySelector('.balloon-field');
+const movingBalloons = [];
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.querySelectorAll('.balloon').forEach((balloon, index) => {
+  balloon.style.position = 'absolute';
+  const startX = Math.max(0, balloonField.clientWidth * (index + 0.5) / 5 - balloon.offsetWidth / 2);
+  const startY = 20 + (index % 2) * 35;
+  balloon.style.left = `${startX}px`;
+  balloon.style.top = `${startY}px`;
+  movingBalloons.push({
+    element: balloon,
+    x: startX,
+    y: startY,
+    vx: (index % 2 ? -1 : 1) * (26 + Math.random() * 23),
+    vy: (index % 2 ? 1 : -1) * (16 + Math.random() * 16),
+  });
+  balloon.addEventListener('click', () => {
+    if (balloon.classList.contains('popped')) return;
+    balloon.classList.add('popped');
+    balloon.setAttribute('aria-pressed', 'true');
+    document.querySelector('.balloon-message').textContent = wishes[index];
+    popped++;
+    if (popped === 5) window.setTimeout(() => showScene(2), 850);
+  });
+});
+
+let lastMove = 0;
+function moveBalloons(time) {
+  if (!reduceMotion && current === 1) {
+    const elapsed = lastMove ? Math.min((time - lastMove) / 1000, 0.04) : 0;
+    const bounds = balloonField.getBoundingClientRect();
+    movingBalloons.forEach(item => {
+      if (item.element.classList.contains('popped')) return;
+      const width = item.element.offsetWidth;
+      const height = item.element.offsetHeight + 65;
+      item.x += item.vx * elapsed;
+      item.y += item.vy * elapsed;
+      if (item.x < 0 || item.x > bounds.width - width) item.vx *= -1;
+      if (item.y < 0 || item.y > bounds.height - height) item.vy *= -1;
+      item.x = Math.max(0, Math.min(item.x, bounds.width - width));
+      item.y = Math.max(0, Math.min(item.y, bounds.height - height));
+      item.element.style.left = `${item.x}px`;
+      item.element.style.top = `${item.y}px`;
+    });
+  }
+  lastMove = time;
+  requestAnimationFrame(moveBalloons);
+}
+requestAnimationFrame(moveBalloons);
+
+function makeConfetti() {
+  const layer = document.querySelector('.confetti-layer');
+  if (layer.childElementCount) return;
+  const colors = ['#ee6e63', '#f3be55', '#75c9df', '#86c9ab', '#b79cde', '#f4b5b1'];
+  for (let i = 0; i < 64; i++) {
+    const piece = document.createElement('i');
+    piece.className = 'confetti-piece';
+    piece.style.left = `${Math.random() * 100}%`;
+    piece.style.backgroundColor = colors[i % colors.length];
+    piece.style.setProperty('--duration', `${4 + Math.random() * 5}s`);
+    piece.style.setProperty('--delay', `${Math.random() * 5}s`);
+    piece.style.setProperty('--drift', `${Math.random() * 120 - 60}px`);
+    piece.style.setProperty('--rotation', `${Math.random() * 90}deg`);
+    layer.appendChild(piece);
+  }
+}
+makeConfetti();
+document.querySelector('.next-button').addEventListener('click', () => showScene(3));
+
+let candlesOut = 0;
+document.querySelectorAll('.candle').forEach((candle, index) => {
+  candle.addEventListener('click', () => {
+    if (candle.classList.contains('out')) return;
+    candle.classList.add('out');
+    candle.setAttribute('aria-pressed', 'true');
+    candlesOut++;
+    const message = document.querySelector('.candle-message');
+    message.textContent = candlesOut === 5 ? 'Wish made! Let’s celebrate!' : `${5 - candlesOut} ${5 - candlesOut === 1 ? 'candle' : 'candles'} left to blow out…`;
+    if (candlesOut === 5) document.querySelector('.invite-next').hidden = false;
+  });
+});
+document.querySelector('.invite-next').addEventListener('click', () => showScene(4));
+document.querySelector('.replay-button').addEventListener('click', () => {
+  document.querySelectorAll('.balloon').forEach((balloon, index) => {
+    balloon.classList.remove('popped');
+    balloon.removeAttribute('aria-pressed');
+    const item = movingBalloons[index];
+    item.x = Math.max(0, balloonField.clientWidth * (index + 0.5) / 5 - balloon.offsetWidth / 2);
+    item.y = 15 + (index % 2) * 38;
+    item.vx = (index % 2 ? -1 : 1) * (26 + Math.random() * 23);
+    item.vy = (index % 2 ? 1 : -1) * (16 + Math.random() * 16);
+    balloon.style.left = `${item.x}px`;
+    balloon.style.top = `${item.y}px`;
+  });
+  document.querySelectorAll('.candle').forEach(candle => { candle.classList.remove('out'); candle.removeAttribute('aria-pressed'); });
+  document.querySelector('.balloon-message').textContent = 'A whole lot of fun is floating your way!';
+  document.querySelector('.candle-message').textContent = 'Five candles, five wishes!';
+  document.querySelector('.invite-next').hidden = true;
+  popped = 0;
+  candlesOut = 0;
+  showScene(0);
+});
