@@ -42,3 +42,16 @@
 .sound-toggle{position:absolute;z-index:25;right:18px;top:14px;border:1px solid #d8e1ce;border-radius:999px;background:#fffdf0dc;color:#556d4b;padding:8px 12px;font:600 11px "DM Sans",sans-serif;cursor:pointer;box-shadow:0 3px 12px #40543115;backdrop-filter:blur(6px)}
 .sound-toggle:hover{background:#fffef8;transform:translateY(-1px)}
 @media(max-width:480px){.sound-toggle{right:10px;top:42px;padding:6px 10px}.step-label{top:18px}}
+
+/* Larger, clearer prompts and invitation details */
+.instruction{font-size:15px;line-height:1.45}
+.subheading{font-size:16px;line-height:1.4}
+#balloon-title{font-size:clamp(36px,7vw,60px);text-transform:uppercase}
+.age-badge{width:122px;height:122px}
+.age-badge small{font-size:9px;line-height:1;font-weight:800;letter-spacing:.16em}
+.detail strong{font-size:16px}
+.detail div span{font-size:12px;line-height:1.45}
+.map-link{font-size:12px;color:#457d83;text-decoration:underline;text-underline-offset:2px;margin-top:3px}
+.rsvp-contact{position:relative;z-index:1;font-size:13px;line-height:1.55;color:#74665d;margin:8px 0 0}
+.rsvp-contact strong{font-size:11px;letter-spacing:.16em;color:#b17d41}
+.rsvp-contact a{color:inherit;text-decoration:none}
