@@ -87,3 +87,26 @@
 
 .lemming-one,.lemming-three{bottom:27px}.lemming-two{bottom:35px}
 
+
+/* Continuous chase layer shared across the balloon, birthday and cake pages */
+.chase-playground{display:none;position:absolute;left:0;right:0;bottom:0;height:145px;z-index:12;pointer-events:none;overflow:hidden}
+.experience.chase-scenes .chase-playground{display:block;animation:page-chase-run 3.2s ease-in-out infinite alternate}
+.experience.chase-scenes .character-parade{display:none}
+.grizzy-target{left:4%;bottom:8px;width:126px;height:138px}
+.lemming-crew{right:7%;bottom:12px;width:190px;height:88px;translate:0 0;rotate:0deg}
+.lemming{width:42px;height:51px;bottom:15px}
+.lemming-one,.lemming-three{bottom:17px}.lemming-two{bottom:23px}
+.lemming-one{left:0}.lemming-two{left:37px}.lemming-three{left:74px}
+.skateboard{left:0;bottom:11px;width:126px;height:11px}
+.yummy-jar{right:0;bottom:20px;width:36px;height:41px}
+.jar-cap{width:38px}.jar-label{inset:11px 2px 4px;font-size:7px}
+.pan-projectile{left:calc(4% + 88px);bottom:57px;width:55px;height:39px}
+.chase-playground.throwing .pan-projectile{display:block;animation:pan-pull .34s ease-out both}
+.chase-playground.throwing.pan-launched .pan-projectile{animation:pan-toss .78s cubic-bezier(.25,.68,.45,1) forwards}
+.chase-playground.throwing.pan-launched .lemming-crew{animation:lemmings-dodge .82s cubic-bezier(.2,.75,.35,1) both}
+.chase-caption,.chase-status{z-index:2}
+@keyframes pan-pull{0%{opacity:0;transform:translate(-6px,8px) scale(.25) rotate(-95deg)}55%{opacity:1;transform:translate(-14px,0) scale(.95) rotate(-28deg)}100%{opacity:1;transform:translate(-4px,-3px) scale(1) rotate(0)}}
+@keyframes pan-toss{0%{opacity:1;transform:translate(0,0) rotate(0)}100%{opacity:0;transform:translate(59vw,-28px) rotate(560deg)}}
+@keyframes lemmings-dodge{0%,100%{translate:0 0;rotate:0deg}35%{translate:25px -25px;rotate:8deg}72%{translate:48px -6px;rotate:-3deg}}
+@keyframes page-chase-run{from{transform:translateX(-5vw)}to{transform:translateX(5vw)}}
+@media(max-width:520px){.chase-playground{height:130px}.grizzy-target{left:1%;width:105px;height:120px}.lemming-crew{right:0;width:150px;height:78px}.lemming{width:34px;height:43px}.lemming-two{left:30px}.lemming-three{left:60px}.skateboard{width:105px}.yummy-jar{width:31px;height:36px}.pan-projectile{left:calc(1% + 75px);width:44px}.chase-caption{bottom:109px;font-size:12px}.chase-status{bottom:91px;font-size:10px}}

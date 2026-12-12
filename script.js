@@ -8,6 +8,7 @@ const topper = document.querySelector('.cake-topper');
 const chase = document.querySelector('.chase-track');
 const playground = document.querySelector('.chase-playground');
 const experience = document.querySelector('.experience');
+if (playground) { experience.appendChild(playground); playground.setAttribute('aria-hidden', 'true'); }
 const soundToggle = document.querySelector('.sound-toggle');
 let soundEnabled = true;
 let audioContext;
@@ -55,6 +56,12 @@ function playNoise(duration, cutoff, volume) {
   activeSounds.add(source);
   source.start();
 }
+function playClap() {
+  const context = getAudioContext();
+  if (!context) return;
+  playNoise(.075, 3200, .055);
+  playTone(230, context.currentTime, .075, "triangle", .025, 90);
+}
 function playStartTune() {
   const context = getAudioContext();
   if (!context) return;
@@ -83,21 +90,26 @@ soundToggle.addEventListener('click', () => setSoundEnabled(!soundEnabled));
 if (parade && topper) topper.innerHTML = parade.innerHTML;
 if (parade && chase) chase.innerHTML = parade.innerHTML;
 let panTimer;
+let panLaunchTimer;
 document.querySelector(".grizzy-target").addEventListener("click", () => {
   const panAudio = getAudioContext();
   if (panAudio) { playNoise(.24, 950, .025); playTone(720, panAudio.currentTime + .62, .18, "triangle", .025, 250); }
-  playground.classList.remove("throwing");
+  playground.classList.remove("throwing", "pan-launched");
   void playground.offsetWidth;
   playground.classList.add("throwing");
+  window.clearTimeout(panLaunchTimer);
+  panLaunchTimer = window.setTimeout(() => playground.classList.add("pan-launched"), 340);
   document.querySelector(".chase-status").textContent = "The lemmings dodged the pan!";
   window.clearTimeout(panTimer);
-  panTimer = window.setTimeout(() => playground.classList.remove("throwing"), 1100);
+  panTimer = window.setTimeout(() => playground.classList.remove("throwing", "pan-launched"), 1450);
 });
 
 function showScene(index) {
   if (index < 0 || index >= scenes.length || index === current) return;
-  if (parade) { parade.style.animation = "none"; void parade.offsetWidth; parade.style.animation = ""; }
+  const chaseIsVisible = index >= 1 && index <= 3;
+  experience.classList.toggle("chase-scenes", chaseIsVisible);
   experience.classList.toggle("celebrate-chase", index === 2);
+  if (playground) playground.setAttribute("aria-hidden", String(!chaseIsVisible));
   if (index === 2 && chase) { chase.style.animation = "none"; void chase.offsetWidth; chase.style.animation = ""; }
   const previous = scenes[current];
   const next = scenes[index];
@@ -114,6 +126,7 @@ function showScene(index) {
 
 document.querySelector('.highfive-button').addEventListener('click', () => {
   playStartTune();
+  playClap();
   const hand = document.querySelector('.hand-art');
   hand.animate([{ transform: 'rotate(-9deg) scale(1)' }, { transform: 'rotate(8deg) scale(1.2)' }, { transform: 'rotate(-9deg) scale(1)' }], { duration: 450, easing: 'ease-out' });
   window.setTimeout(() => showScene(1), 430);
@@ -225,6 +238,8 @@ document.querySelector('.replay-button').addEventListener('click', () => {
   candlesOut = 0;
   showScene(0);
 });
+
+
 
 
 
