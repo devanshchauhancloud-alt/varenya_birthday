@@ -10,6 +10,8 @@ const playground = document.querySelector('.chase-playground');
 const experience = document.querySelector('.experience');
 if (playground) { experience.appendChild(playground); playground.setAttribute('aria-hidden', 'true'); }
 const soundToggle = document.querySelector('.sound-toggle');
+const themeSong = document.querySelector('#theme-song');
+if (themeSong) themeSong.volume = 0.42;
 let soundEnabled = true;
 let audioContext;
 let musicStarted = false;
@@ -71,16 +73,9 @@ function playStartTune() {
   notes.forEach(([hz, offset, length]) => playTone(hz, context.currentTime + offset, length, 'triangle', .035));
 }
 function playPartyMusic() {
-  if (!soundEnabled || !musicStarted) return;
-  const context = getAudioContext();
-  if (!context) return;
-  const lead = [[659,0,.14],[784,.17,.14],[988,.34,.18],[1319,.62,.24],[1175,.98,.12],[1047,1.15,.2],[784,1.47,.14],[988,1.65,.16],[1568,1.88,.3],[1319,2.3,.16],[1047,2.52,.16],[1319,2.74,.3],[988,3.15,.2],[1175,3.4,.22],[1568,3.75,.42]];
-  const bass = [[196,0,.28],[196,.5,.24],[261,1,.26],[261,1.5,.26],[220,2,.26],[220,2.5,.26],[174,3,.26],[196,3.5,.4]];
-  const sparkle = [[1047,.08,.18],[1175,.5,.18],[1319,1,.2],[1568,1.7,.26],[1319,2.3,.18],[1568,3,.22],[1760,3.55,.28]];
-  lead.forEach(([hz, offset, length]) => playTone(hz, context.currentTime + offset, length, 'triangle', .024));
-  bass.forEach(([hz, offset, length]) => playTone(hz, context.currentTime + offset, length, 'sine', .026));
-  sparkle.forEach(([hz, offset, length]) => playTone(hz, context.currentTime + offset, length, 'sine', .009));
-  musicTimer = window.setTimeout(playPartyMusic, 4500);
+  if (!soundEnabled || !musicStarted || !themeSong) return;
+  const playback = themeSong.play();
+  if (playback && typeof playback.catch === 'function') playback.catch(() => {});
 }
 function playBalloonPop() {
   const context = getAudioContext();
@@ -100,6 +95,7 @@ function setSoundEnabled(enabled) {
   soundToggle.setAttribute('aria-label', enabled ? 'Turn sound off' : 'Turn sound on');
   if (!enabled) {
     window.clearTimeout(musicTimer);
+    if (themeSong) themeSong.pause();
     activeSounds.forEach(source => { try { source.stop(); } catch {} });
   } else if (musicStarted) {
     playPartyMusic();
@@ -145,11 +141,10 @@ function showScene(index) {
 }
 
 document.querySelector('.highfive-button').addEventListener('click', () => {
-  playStartTune();
   playClap();
   musicStarted = true;
   window.clearTimeout(musicTimer);
-  musicTimer = window.setTimeout(playPartyMusic, 1850);
+  playPartyMusic();
   const hand = document.querySelector('.hand-art');
   hand.animate([{ transform: 'rotate(-9deg) scale(1)' }, { transform: 'rotate(8deg) scale(1.2)' }, { transform: 'rotate(-9deg) scale(1)' }], { duration: 450, easing: 'ease-out' });
   window.setTimeout(() => showScene(1), 430);
@@ -275,6 +270,8 @@ document.querySelector('.replay-button').addEventListener('click', () => {
   candlesOut = 0;
   showScene(0);
 });
+
+
 
 
 
