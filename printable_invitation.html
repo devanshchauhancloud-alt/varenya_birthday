@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff9ed">
+  <title>Happy Birthday Varenya! — Printable Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Fredoka:wght@400;500;600;700&family=Pacifico&display=swap" rel="stylesheet">
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;padding:24px;background:#f3f0e6;color:#3e493d;font-family:"DM Sans",sans-serif}
+    .print-button{display:block;margin:0 auto 18px;border:0;border-radius:999px;background:#628451;color:white;padding:12px 22px;font:700 15px "DM Sans",sans-serif;cursor:pointer}
+    .card{width:min(100%,148mm);margin:0 auto;padding:10mm;border:2px solid #7d9b68;border-radius:6mm;background:#fffdf5;text-align:center;box-shadow:0 12px 36px #493b2020}
+    .topline{margin:0;color:#668956;font-size:10pt;font-weight:700;letter-spacing:2px}
+    h1{margin:3mm 0;color:#3e493d;font:700 30pt/1 Fredoka,sans-serif;letter-spacing:1px}
+    .age{margin:2mm 0 4mm;color:#70452e;font:600 16pt Fredoka,sans-serif}.age strong{color:#d66b48;font-size:28pt}
+    .cake{display:block;width:100%;height:48mm;object-fit:cover;object-position:center 34%;border-radius:4mm}
+    .theme{margin:3mm 0 4mm;color:#688b55;font:600 16pt Fredoka,sans-serif}
+    .details{display:grid;grid-template-columns:1fr 1.5fr;gap:5mm;border-top:1px dashed #b5c8a6;padding-top:4mm;text-align:left;font-size:11pt;line-height:1.4}
+    .details p{margin:0}.details strong,.rsvp strong{color:#b17d41;font-size:9pt;letter-spacing:1px}
+    .socks{margin:4mm 0 1mm;color:#9b5237;font:700 12pt Fredoka,sans-serif}
+    .rsvp{margin:3mm 0 0;font-size:11pt;line-height:1.4}
+    .footer{margin:4mm 0 0;color:#668b70;font:italic 14pt Pacifico,cursive}
+    @page{size:A5 portrait;margin:7mm}
+    @media print{body{padding:0;background:white}.print-button{display:none}.card{width:100%;max-width:none;margin:0;box-shadow:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+    @media(max-width:520px){body{padding:12px}.card{padding:7mm}.details{grid-template-columns:1fr;gap:3mm}h1{font-size:27pt}}
+  </style>
+</head>
+<body>
+  <button class="print-button" type="button" onclick="window.print()">Print invitation</button>
+  <main class="card">
+    <p class="topline">A FOREST FRIENDS BIRTHDAY PARTY</p>
+    <h1>HAPPY BIRTHDAY<br>VARENYA!</h1>
+    <p class="age">Our little star turns <strong>5</strong> years old!</p>
+    <img class="cake" src="images/grizzy-log-cake.png" alt="Forest-themed Grizzy and the Lemmings birthday cake">
+    <p class="theme">Celebrate with Grizzy &amp; the Lemmings</p>
+    <div class="details">
+      <p><strong>WHEN</strong><br>27 December 2026 · 12 PM</p>
+      <p><strong>WHERE</strong><br>Craaazy Monks<br>SCO 62–63, Madhya Marg, near Hotel Icon,<br>Sector 8C, Sector 8, Chandigarh 160009</p>
+    </div>
+    <p class="socks">Socks are mandatory for the play area</p>
+    <p class="rsvp"><strong>RSVP</strong><br>Kripanshu Raghav<br>8826176467 · 9910599915</p>
+    <p class="footer">With love, Varenya &amp; family</p>
+  </main>
+</body>
+</html>

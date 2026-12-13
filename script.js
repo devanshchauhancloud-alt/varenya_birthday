@@ -74,9 +74,13 @@ function playPartyMusic() {
   if (!soundEnabled || !musicStarted) return;
   const context = getAudioContext();
   if (!context) return;
-  const notes = [[523,0,.22],[659,.28,.22],[784,.56,.32],[659,.96,.22],[698,1.24,.22],[880,1.52,.34],[784,1.96,.22],[1047,2.24,.42],[880,2.78,.34]];
-  notes.forEach(([hz, offset, length]) => playTone(hz, context.currentTime + offset, length, 'sine', .013));
-  musicTimer = window.setTimeout(playPartyMusic, 3700);
+  const lead = [[659,0,.14],[784,.17,.14],[988,.34,.18],[1319,.62,.24],[1175,.98,.12],[1047,1.15,.2],[784,1.47,.14],[988,1.65,.16],[1568,1.88,.3],[1319,2.3,.16],[1047,2.52,.16],[1319,2.74,.3],[988,3.15,.2],[1175,3.4,.22],[1568,3.75,.42]];
+  const bass = [[196,0,.28],[196,.5,.24],[261,1,.26],[261,1.5,.26],[220,2,.26],[220,2.5,.26],[174,3,.26],[196,3.5,.4]];
+  const sparkle = [[1047,.08,.18],[1175,.5,.18],[1319,1,.2],[1568,1.7,.26],[1319,2.3,.18],[1568,3,.22],[1760,3.55,.28]];
+  lead.forEach(([hz, offset, length]) => playTone(hz, context.currentTime + offset, length, 'triangle', .024));
+  bass.forEach(([hz, offset, length]) => playTone(hz, context.currentTime + offset, length, 'sine', .026));
+  sparkle.forEach(([hz, offset, length]) => playTone(hz, context.currentTime + offset, length, 'sine', .009));
+  musicTimer = window.setTimeout(playPartyMusic, 4500);
 }
 function playBalloonPop() {
   const context = getAudioContext();
@@ -271,6 +275,8 @@ document.querySelector('.replay-button').addEventListener('click', () => {
   candlesOut = 0;
   showScene(0);
 });
+
+
 
 
 
